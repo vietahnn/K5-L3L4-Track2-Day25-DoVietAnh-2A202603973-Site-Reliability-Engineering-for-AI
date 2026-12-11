@@ -1,6 +1,26 @@
 {
-  "_doc": "Luật cảnh báo burn-rate (Phần E). Một luật bắn khi burn rate vượt ngưỡng ở CẢ cửa sổ dài lẫn cửa sổ ngắn. severity: page | ticket.",
+  "_doc": "Luật cảnh báo burn-rate (Phần E). Một luật bắn khi burn rate vượt ngưỡng ở CẢ cửa sổ dài lẫn cửa sổ ngắn. severity: page | ticket. Budget = 1 - 0.99 = 1%; burn rate = (tỷ lệ lỗi trong cửa sổ) / budget. Ngưỡng 14.4 / 6 / 1.5 giải thích trong REPORT.md mục E1.",
   "rules": [
-    {"name": "error-rate-5m", "severity": "page", "long_window_min": 5, "short_window_min": 5, "burn_rate": 1.0}
+    {
+      "name": "fast-burn-page-1h",
+      "severity": "page",
+      "long_window_min": 60,
+      "short_window_min": 5,
+      "burn_rate": 14.4
+    },
+    {
+      "name": "slow-burn-page-6h",
+      "severity": "page",
+      "long_window_min": 360,
+      "short_window_min": 30,
+      "burn_rate": 6.0
+    },
+    {
+      "name": "chronic-ticket-1d",
+      "severity": "ticket",
+      "long_window_min": 1440,
+      "short_window_min": 240,
+      "burn_rate": 1.5
+    }
   ]
 }
